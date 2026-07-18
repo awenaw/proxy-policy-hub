@@ -58,6 +58,8 @@ python3 scripts/build.py --check
 
 完整的组合示例见 [`templates`](templates)。把示例中的 `SUB_STORE_TOKEN` 替换为自己的 Token；不要将包含真实 Token 的配置提交到公开仓库。
 
+Mihomo 系客户端的组合方式、Sub-Store User-Agent 兼容处理和规则优先级见 [`docs/mihomo.md`](docs/mihomo.md)。
+
 ## 更新流程
 
 1. 修改一个或多个 `rules/source/*.list`。

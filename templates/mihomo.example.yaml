@@ -1,33 +1,90 @@
-# Replace SUB_STORE_TOKEN in a private copy. Never commit a real token.
+# Public example only. Replace the host and SUB_STORE_TOKEN in a private copy.
+# Never commit a real subscription URL or token.
+
+mixed-port: 7890
+allow-lan: false
+mode: rule
+log-level: info
+ipv6: true
+unified-delay: true
+tcp-concurrent: true
+
+profile:
+  store-selected: true
+  store-fake-ip: true
+
 proxy-providers:
   SubStore:
     type: http
     url: "https://substore.example.com/share/col/all?token=SUB_STORE_TOKEN"
     interval: 3600
+    # Sub-Store uses this UA to return a Mihomo `proxies:` document instead of
+    # a Base64 URI subscription.
+    header:
+      User-Agent:
+        - clash.meta
     health-check:
       enable: true
       url: https://www.gstatic.com/generate_204
       interval: 300
+      timeout: 5000
+      lazy: true
 
 proxy-groups:
   - name: 节点选择
     type: select
+    proxies: [自动选择, 故障转移, DIRECT]
     use: [SubStore]
+
+  - name: 自动选择
+    type: url-test
+    use: [SubStore]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
+    tolerance: 100
+
+  - name: 故障转移
+    type: fallback
+    use: [SubStore]
+    url: https://www.gstatic.com/generate_204
+    interval: 300
 
   - name: AI
     type: select
-    proxies: [节点选择, DIRECT]
+    proxies: [节点选择, 自动选择, DIRECT]
+
+  - name: 开发服务
+    type: select
+    proxies: [节点选择, 自动选择, DIRECT]
 
   - name: 流媒体
     type: select
-    proxies: [节点选择, DIRECT]
+    proxies: [节点选择, 自动选择, DIRECT]
+
+  - name: 广告拦截
+    type: select
+    proxies: [REJECT, DIRECT]
 
 rule-providers:
+  reject:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/reject.yaml
+    interval: 21600
+
   ai:
     type: http
     behavior: classical
     format: yaml
     url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/ai.yaml
+    interval: 21600
+
+  developer:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/developer.yaml
     interval: 21600
 
   streaming:
@@ -44,8 +101,18 @@ rule-providers:
     url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/direct.yaml
     interval: 21600
 
+  proxy:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/proxy.yaml
+    interval: 21600
+
 rules:
+  - RULE-SET,reject,广告拦截
   - RULE-SET,ai,AI
+  - RULE-SET,developer,开发服务
   - RULE-SET,streaming,流媒体
   - RULE-SET,direct,DIRECT
+  - RULE-SET,proxy,节点选择
   - MATCH,节点选择
