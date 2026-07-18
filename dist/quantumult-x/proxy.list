@@ -1,0 +1,7 @@
+# Generated from rules/source/proxy.list; do not edit.
+HOST-SUFFIX,google.com
+HOST-SUFFIX,googleapis.com
+HOST-SUFFIX,gstatic.com
+HOST-SUFFIX,wikipedia.org
+HOST-SUFFIX,telegram.org
+HOST-SUFFIX,t.me

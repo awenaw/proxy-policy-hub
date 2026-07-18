@@ -1,0 +1,10 @@
+# Generated from rules/source/ai.list; do not edit.
+HOST-SUFFIX,openai.com
+HOST-SUFFIX,chatgpt.com
+HOST-SUFFIX,oaistatic.com
+HOST-SUFFIX,oaiusercontent.com
+HOST-SUFFIX,anthropic.com
+HOST-SUFFIX,claude.ai
+HOST-SUFFIX,perplexity.ai
+HOST-SUFFIX,poe.com
+HOST-SUFFIX,x.ai

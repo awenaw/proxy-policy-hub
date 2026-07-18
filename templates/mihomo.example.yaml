@@ -1,0 +1,51 @@
+# Replace SUB_STORE_TOKEN in a private copy. Never commit a real token.
+proxy-providers:
+  SubStore:
+    type: http
+    url: "https://substore.example.com/share/col/all?token=SUB_STORE_TOKEN"
+    interval: 3600
+    health-check:
+      enable: true
+      url: https://www.gstatic.com/generate_204
+      interval: 300
+
+proxy-groups:
+  - name: 节点选择
+    type: select
+    use: [SubStore]
+
+  - name: AI
+    type: select
+    proxies: [节点选择, DIRECT]
+
+  - name: 流媒体
+    type: select
+    proxies: [节点选择, DIRECT]
+
+rule-providers:
+  ai:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/ai.yaml
+    interval: 21600
+
+  streaming:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/streaming.yaml
+    interval: 21600
+
+  direct:
+    type: http
+    behavior: classical
+    format: yaml
+    url: https://raw.githubusercontent.com/awenaw/proxy-policy-hub/main/dist/mihomo/direct.yaml
+    interval: 21600
+
+rules:
+  - RULE-SET,ai,AI
+  - RULE-SET,streaming,流媒体
+  - RULE-SET,direct,DIRECT
+  - MATCH,节点选择

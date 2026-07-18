@@ -1,0 +1,16 @@
+# Generated from rules/source/direct.list; do not edit.
+IP-CIDR,10.0.0.0/8
+IP-CIDR,100.64.0.0/10
+IP-CIDR,127.0.0.0/8
+IP-CIDR,169.254.0.0/16
+IP-CIDR,172.16.0.0/12
+IP-CIDR,192.168.0.0/16
+IP6-CIDR,::1/128
+IP6-CIDR,fc00::/7
+IP6-CIDR,fe80::/10
+HOST-SUFFIX,qq.com
+HOST-SUFFIX,taobao.com
+HOST-SUFFIX,tmall.com
+HOST-SUFFIX,jd.com
+HOST-SUFFIX,bilibili.com
+HOST-SUFFIX,alipay.com

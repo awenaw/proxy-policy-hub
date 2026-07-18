@@ -1,0 +1,12 @@
+# Generated from rules/source/developer.list; do not edit.
+HOST-SUFFIX,github.com
+HOST-SUFFIX,githubusercontent.com
+HOST-SUFFIX,githubassets.com
+HOST-SUFFIX,ghcr.io
+HOST-SUFFIX,npmjs.com
+HOST-SUFFIX,npmjs.org
+HOST-SUFFIX,pypi.org
+HOST-SUFFIX,pythonhosted.org
+HOST-SUFFIX,docker.com
+HOST-SUFFIX,docker.io
+HOST-SUFFIX,quay.io

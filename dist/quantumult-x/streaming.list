@@ -1,0 +1,10 @@
+# Generated from rules/source/streaming.list; do not edit.
+HOST-SUFFIX,youtube.com
+HOST-SUFFIX,youtu.be
+HOST-SUFFIX,googlevideo.com
+HOST-SUFFIX,ytimg.com
+HOST-SUFFIX,netflix.com
+HOST-SUFFIX,nflxvideo.net
+HOST-SUFFIX,spotify.com
+HOST-SUFFIX,spotifycdn.com
+HOST-SUFFIX,disneyplus.com
