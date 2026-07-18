@@ -25,6 +25,10 @@ class BuildTests(unittest.TestCase):
         output = BUILD.render_mihomo("sample", [("DOMAIN", "api.example.com")])
         self.assertIn("payload:\n  - DOMAIN,api.example.com\n", output)
 
+    def test_empty_mihomo_payload_is_a_list(self):
+        output = BUILD.render_mihomo("sample", [])
+        self.assertIn("payload: []\n", output)
+
     def test_network_is_normalized(self):
         kind, value = BUILD.parse_rule(
             "IP-CIDR,192.0.2.9/24", Path("sample.list"), 1

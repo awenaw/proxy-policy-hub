@@ -107,9 +107,10 @@ def render_plain(category: str, rules: list[tuple[str, str]], platform: str) -> 
 
 
 def render_mihomo(category: str, rules: list[tuple[str, str]]) -> str:
+    payload = "payload:" if rules else "payload: []"
     lines = [
         f"# Generated from rules/source/{category}.list; do not edit.",
-        "payload:",
+        payload,
     ]
     lines.extend(f"  - {kind},{value}" for kind, value in rules)
     return "\n".join(lines) + "\n"
