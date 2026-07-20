@@ -10,3 +10,4 @@ DOMAIN-SUFFIX,pythonhosted.org
 DOMAIN-SUFFIX,docker.com
 DOMAIN-SUFFIX,docker.io
 DOMAIN-SUFFIX,quay.io
+DOMAIN-SUFFIX,debian.org
